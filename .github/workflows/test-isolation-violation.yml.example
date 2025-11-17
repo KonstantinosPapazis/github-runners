@@ -1,0 +1,26 @@
+# Test workflow to verify isolation - This should FAIL
+# Team A trying to use Team B's runners should fail
+# Use this to verify that isolation is working correctly
+
+name: Test Isolation Violation (Should Fail)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-violation:
+    runs-on: [self-hosted, team-b, linux]  # Team A trying to use Team B's runners
+    name: Attempt to use Team B runners (should fail)
+    
+    steps:
+      - name: This should not execute
+        run: |
+          echo "❌ ISOLATION BROKEN: Team A was able to use Team B's runners!"
+          echo "This workflow should have failed during job assignment."
+          exit 1
+
+# Expected behavior:
+# - If isolation is working: This workflow should fail with "No runners available" 
+#   or similar error, indicating Team A cannot access Team B's runners
+# - If isolation is broken: This workflow will execute, which is a security issue
+

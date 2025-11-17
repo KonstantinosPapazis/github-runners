@@ -1,0 +1,44 @@
+# Example workflow for Team A
+# This workflow should ONLY run on Team A's runners
+# Copy this to your Team A repository's .github/workflows/ directory
+
+name: Team A Workflow
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-isolation:
+    runs-on: [self-hosted, team-a, linux]  # Must use team-a label
+    name: Test Team A Isolation
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Verify runner belongs to Team A
+        run: |
+          echo "Running on Team A runner"
+          echo "Runner name: ${{ runner.name }}"
+          echo "Runner labels: ${{ runner.labels }}"
+          
+          # Verify we're on the correct runner
+          if [[ "${{ runner.labels }}" != *"team-a"* ]]; then
+            echo "ERROR: Not running on Team A runner!"
+            exit 1
+          fi
+      
+      - name: Run tests
+        run: |
+          echo "Running Team A tests..."
+          # Add your test commands here
+      
+      - name: Verify isolation
+        run: |
+          echo "✅ Isolation verified: This workflow can only run on Team A runners"
+          echo "If this workflow runs on Team B's runner, isolation is broken!"
+

@@ -1,0 +1,48 @@
+# Copy this file to terraform.tfvars and fill in your values
+# terraform.tfvars is gitignored and should not be committed
+
+# GitHub Configuration
+github_token        = "ghp_your_token_here"
+github_organization = "your-org-name"
+
+# AWS Configuration
+aws_region         = "us-east-1"
+vpc_id            = "vpc-xxxxxxxxx"
+subnet_ids        = ["subnet-xxxxx", "subnet-yyyyy"]
+assign_public_ip  = false  # Set to true if using public subnets
+
+# ECS Configuration
+cluster_name_prefix   = "github-runners"
+runner_image         = "myoung34/github-runner:latest"
+runner_cpu           = 1024   # 1 vCPU
+runner_memory        = 2048   # 2 GB
+enable_auto_scaling  = true
+use_fargate_spot     = false  # Set to true for cost savings (up to 70% discount)
+enable_container_insights = true
+log_retention_days   = 7
+
+teams = {
+  "team-a" = {
+    runner_group_name = "team-a-runners"
+    runner_count      = 2
+    labels            = ["team-a", "linux", "ubuntu-latest"]
+  }
+  "team-b" = {
+    runner_group_name = "team-b-runners"
+    runner_count      = 2
+    labels            = ["team-b", "linux", "ubuntu-latest"]
+  }
+  # Add more teams as needed
+  # "team-c" = {
+  #   runner_group_name = "team-c-runners"
+  #   runner_count      = 2
+  #   labels            = ["team-c", "linux"]
+  # }
+}
+
+create_shared_runner_group = false
+shared_runner_group_name   = "shared-runners"
+
+runner_os         = "linux"
+runner_architecture = "x64"
+
